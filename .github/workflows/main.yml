@@ -10,6 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Probe maven versions
+        continue-on-error: true
+        run: |
+          curl -s https://repo1.maven.org/maven2/org/jellyfin/media3/media3-ffmpeg-decoder/maven-metadata.xml | grep -o '<version>[^<]*' | tr '\n' ' '; echo
+          curl -s https://repo1.maven.org/maven2/io/github/anilbeesetti/nextlib-media3ext/maven-metadata.xml | grep -o '<version>[^<]*' | tr '\n' ' '; echo
+
       - name: Unzip project
         run: unzip -o HdrConvert.zip -d work
 
